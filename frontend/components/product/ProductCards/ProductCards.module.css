@@ -1,0 +1,183 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background-color: var(--color-white);
+}
+
+.imageBox {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background-color: var(--color-beige);
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.placeholder {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s ease;
+}
+
+.card:hover .image,
+.card:hover .placeholder {
+  /* transform: scale(1.04); */
+  transform: scale(1.0);
+}
+
+.wishlistBtn {
+  width: 36px;
+  height: 36px;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.85);
+  border: none;
+  cursor: pointer;
+  border-radius: 50%;
+  color: var(--color-charcoal);
+  opacity: 0;
+  transition: opacity 0.3s ease, color 0.3s ease, background-color 0.3s ease;
+}
+
+.card:hover .wishlistBtn {
+  opacity: 1;
+}
+
+.wishlisted {
+  opacity: 1 !important;
+  color: var(--color-gold);
+  background-color: var(--color-white);
+}
+
+.productSlider {
+  width: 100%;
+  height: 100%;
+}
+
+.productSlider :global(.swiper-wrapper) {
+  height: 100%;
+}
+
+.productSlider :global(.swiper-slide) {
+  position: relative;
+}
+
+.productSlider :global(.swiper-pagination-bullet) {
+  background-color: var(--color-charcoal);
+  opacity: 0.5;
+}
+
+.productSlider :global(.swiper-pagination-bullet-active) {
+  background-color: var(--color-gold);
+  opacity: 1;
+}
+
+.productSlider :global(.swiper-button-prev),
+.productSlider :global(.swiper-button-next) {
+  color: var(--color-gold);
+  transform: scale(0.7);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover .productSlider :global(.swiper-button-prev),
+.card:hover .productSlider :global(.swiper-button-next) {
+  opacity: 1;
+}
+
+.info {
+  padding: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.name {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 300;
+  margin: 0;
+  color: var(--color-charcoal);
+}
+
+.price {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.shopBtn {
+  position: relative;
+  display: inline-block;
+  margin-top: 8px;
+  padding: 10px 24px;
+  border: 1px solid var(--color-charcoal);
+  color: var(--color-charcoal);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-align: center;
+  overflow: hidden;
+  isolation: isolate;
+  transition: background-color 4s ease, color 1s ease;
+  z-index: 0;
+}
+
+.shopBtn::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%) scale(0);
+  width: 300%;
+  aspect-ratio: 1;
+  background-color: var(--color-charcoal);
+  border-radius: 50%;
+  transition: transform 2s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+.shopBtn:hover::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.shopBtn:hover {
+  /* background-color: var(--color-charcoal); */
+  color: var(--color-ivory);
+}
+
+.swatches {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+  padding: 0;
+}
+
+.swatch:hover {
+  transform: scale(1.15);
+}
+
+.swatchActive {
+  border-color: var(--color-gold);
+  transform: scale(1.15);
+}

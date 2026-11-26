@@ -17,9 +17,9 @@ const HomePage = () => {
 
       <main>
         <HeroCarousel />
-        <About />
         <ShopByCategory />
         <NewArrivals />
+        <About />
       </main>
 
       {/* Footer */}
